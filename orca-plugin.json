@@ -1,0 +1,41 @@
+{
+  "$schema": "https://raw.githubusercontent.com/stablyai/orca/main/docs/schemas/plugins/orca-plugin.v2.schema.json",
+  "manifestVersion": 2,
+  "id": "market-translator",
+  "name": "插件市场翻译",
+  "version": "0.1.0",
+  "description": "在侧栏中浏览自动翻译成简体中文的 Orca 插件市场：官方与社区插件的名称、简介自动译为中文，支持中英文搜索、分类筛选、查看详情与一键安装。Browse Orca's plugin marketplace in Simplified Chinese with automatic translation, search, filters and install.",
+  "license": "MIT",
+  "author": {
+    "name": "yorinki",
+    "url": "https://github.com/yorinki"
+  },
+  "repository": "https://github.com/yorinki/orca-market-translator",
+  "homepage": "https://github.com/yorinki/orca-market-translator",
+  "icon": "assets/icon.png",
+  "engines": {
+    "orca": ">=1.4.248"
+  },
+  "execution": "trusted-worker",
+  "pluginApi": 1,
+  "main": "src/worker.ts",
+  "contributes": {
+    "panels": [
+      {
+        "id": "market",
+        "title": "插件市场",
+        "icon": "package",
+        "entry": "src/panel.tsx",
+        "ui": "components"
+      }
+    ]
+  },
+  "capabilities": [
+    {
+      "kind": "storage:own"
+    },
+    {
+      "kind": "secrets:own"
+    }
+  ]
+}
